@@ -4,122 +4,281 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>สนามซ้อมสอบ บทที่ 2 | ค14101 ป.4 SMART</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --desk:#E7E1D4; --paper:#FFFFFF; --ink:#1F2937; --muted:#6B7280;
-  --pen:#1D4ED8; --pen-soft:#EFF4FF; --band:#EBECEF; --line:#C9CDD4;
-  --red:#DC2626; --paper-edge:#D8D3C6;
+  --navy-900:#141E4B; --navy:#22337E; --navy-mid:#3A4FA8; --navy-soft:#E9EEFB;
+  --gold:#F0A81C; --gold-deep:#D98F06; --gold-soft:#FBF1D9;
+  --red:#D6392E; --paper:#FFFDF8; --card:#FFFFFF;
+  --ink:#2B2E38; --muted:#7A7E8C; --line:#E4DECD; --card-line:#E8E4D6;
+  --font-head:'Mitr','Leelawadee UI','Segoe UI',sans-serif;
+  --font-body:'Sarabun','Leelawadee UI','Segoe UI',Tahoma,sans-serif;
+  --font-score:'Chakra Petch','Sarabun',monospace;
+  --font-math:'Cambria Math',Cambria,'Times New Roman',serif;
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;}
-body{background:var(--desk); color:var(--ink);
-  font-family:'Sarabun','Leelawadee UI','Segoe UI',Tahoma,sans-serif;
-  font-size:17px; line-height:1.6;}
-.math{font-family:'Cambria Math',Cambria,'Times New Roman',serif; font-size:1.06em;}
-.num{font-family:'Cambria Math',Cambria,'Times New Roman',serif;}
+body{
+  color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.65;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(34,51,126,.075) 1.2px, transparent 1.3px) 0 0/26px 26px,
+    linear-gradient(180deg,#F6F0E2 0%, #EFE7D3 100%);
+  min-height:100vh;
+}
 .hidden{display:none !important;}
-.wrap{max-width:860px; margin:0 auto; padding:26px 14px 70px;}
-.paper{background:var(--paper); border:1px solid var(--paper-edge); border-radius:6px;
-  box-shadow:0 12px 32px rgba(60,50,30,.14); padding:34px 36px 42px;}
-@media(max-width:620px){ .paper{padding:22px 16px 30px;} .wrap{padding-top:14px;} }
+.math{font-family:var(--font-math); font-size:1.07em;}
+.num{font-family:var(--font-math);}
+.wrap{max-width:880px; margin:0 auto; padding:30px 16px 80px;}
 
-/* ---------- cover ---------- */
-.cover h1{font-size:25px; margin:0; text-align:center;}
-.cover h2{font-size:21px; margin:2px 0 0; text-align:center;}
-.cover .sub{text-align:center; color:var(--muted); margin-top:4px; font-size:15.5px;}
-.rule{height:2.5px; background:var(--ink); margin:16px 0 3px;}
-.rule.thin{height:1px; margin:0 0 16px;}
-.inforow{display:flex; border:1.5px solid var(--ink); margin:6px 0 18px;}
-.inforow>div{flex:1; text-align:center; padding:9px 4px; font-weight:700;}
-.inforow>div+div{border-left:1.5px solid var(--ink);}
-.notice{border:1.5px solid var(--ink); padding:14px 18px; margin:0 0 18px;}
-.notice .title{display:block; font-weight:800; margin-bottom:6px;}
-.notice ol{margin:0; padding-left:22px;}
-.notice li{margin:5px 0;}
-.stats{display:flex; gap:10px; margin:0 0 22px;}
-.stat{flex:1; background:#F7F5EF; border:1px solid var(--line); border-radius:10px;
-  text-align:center; padding:10px 6px;}
-.stat .v{display:block; font-size:24px; font-weight:800; line-height:1.2;}
-.stat .k{font-size:13.5px; color:var(--muted);}
-.btn{font:inherit; font-weight:800; border:none; border-radius:12px; cursor:pointer;
-  padding:13px 26px; transition:transform .06s ease;}
-.btn:active{transform:scale(.97);}
-.btn:focus-visible{outline:3px solid #93C5FD; outline-offset:2px;}
-.btn-primary{background:var(--pen); color:#fff; box-shadow:0 4px 12px rgba(29,78,216,.35);}
-.btn-ghost{background:#fff; color:var(--ink); border:1.5px solid var(--line);}
-.btn-big{display:block; width:100%; font-size:20px; padding:16px;}
-.center{text-align:center;}
+/* ================= paper booklet ================= */
+.paper{
+  position:relative; overflow:hidden; background:var(--paper);
+  border:1px solid var(--line); border-radius:16px;
+  box-shadow:0 1px 2px rgba(40,32,10,.06), 0 18px 44px -14px rgba(40,32,10,.28);
+  padding:40px 44px 46px;
+}
+.paper::before{content:""; position:absolute; top:0; left:0; right:0; height:9px;
+  background:linear-gradient(90deg,var(--navy-900),var(--navy) 45%,var(--navy-mid));}
+.paper::after{content:""; position:absolute; top:9px; left:0; right:0; height:2.5px; background:var(--gold);}
+@media(max-width:640px){ .paper{padding:30px 18px 34px; border-radius:14px;} .wrap{padding-top:16px;} }
 
-/* ---------- exam bar (invigilator strip) ---------- */
-#bar{position:sticky; top:0; z-index:50; background:#1F2937; color:#fff;
-  box-shadow:0 2px 12px rgba(0,0,0,.28);}
-#bar .in{max-width:860px; margin:0 auto; display:flex; align-items:center; gap:14px;
-  padding:10px 14px;}
-#timer{font-family:'Cambria Math',Cambria,'Times New Roman',serif;
-  font-size:25px; font-weight:800; letter-spacing:1px; min-width:96px;}
-#timer.warn{color:#F87171;}
-#prog{color:#CBD5E1; font-size:15px;}
-#btnSubmit{margin-left:auto; padding:9px 20px;}
+/* ================= cover ================= */
+.seal{
+  width:118px; height:118px; margin:6px auto 18px; border-radius:50%;
+  border:3px solid var(--navy); box-shadow:inset 0 0 0 5px var(--paper), inset 0 0 0 7px var(--gold);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font-family:var(--font-head); color:var(--navy); background:#FFFEFA;
+}
+.seal .s1{font-size:14px; font-weight:600; letter-spacing:2px; line-height:1;}
+.seal .s2{font-size:44px; font-weight:700; line-height:1.1;}
+.seal .s3{font-size:9.5px; font-weight:600; letter-spacing:.8px; color:var(--gold-deep); margin-top:2px;}
+.cover h1{
+  font-family:var(--font-head); font-weight:700; color:var(--navy-900);
+  font-size:34px; line-height:1.25; margin:0; text-align:center; letter-spacing:.3px;
+}
+.cover h2{
+  font-family:var(--font-head); font-weight:500; color:var(--navy);
+  font-size:19px; margin:6px 0 0; text-align:center;
+}
+.cover .sub{text-align:center; color:var(--muted); margin-top:8px; font-size:14.5px;}
+.chips{display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin:22px 0 26px;}
+.chip{
+  font-family:var(--font-head); font-weight:600; font-size:15.5px; color:var(--navy-900);
+  background:var(--gold-soft); border:1.5px solid #EBD9A8; border-radius:999px;
+  padding:7px 20px;
+}
+.chip b{font-family:var(--font-score); font-size:17px;}
+.notice{
+  background:#FCF9F0; border:1px solid var(--card-line); border-left:5px solid var(--gold);
+  border-radius:12px; padding:20px 24px 18px; margin:0 0 24px;
+}
+.notice .title{display:block; font-family:var(--font-head); font-weight:600; font-size:18px;
+  color:var(--navy-900); margin-bottom:10px;}
+.notice ol{margin:0; padding:0; list-style:none; counter-reset:cs;}
+.notice li{counter-increment:cs; position:relative; padding-left:36px; margin:9px 0; font-size:15.8px;}
+.notice li::before{
+  content:counter(cs); position:absolute; left:0; top:2px; width:24px; height:24px;
+  border-radius:50%; background:var(--navy); color:#fff; font-family:var(--font-score);
+  font-weight:600; font-size:13px; display:flex; align-items:center; justify-content:center;
+}
+.notice li b{color:var(--navy);}
+.stats{display:flex; gap:12px; margin:0 0 26px;}
+.stat{
+  flex:1; background:var(--card); border:1.5px solid var(--card-line); border-radius:14px;
+  text-align:center; padding:14px 6px 11px;
+}
+.stat.best{background:linear-gradient(180deg,#FFF9E8,#FCF0CF); border-color:#EBD49B;}
+.stat .v{display:block; font-family:var(--font-score); font-weight:700; font-size:27px;
+  color:var(--navy-900); line-height:1.15;}
+.stat.best .v{color:var(--gold-deep);}
+.stat .k{font-size:13.5px; color:var(--muted); font-weight:600;}
+@media(max-width:520px){ .stats{flex-direction:column;} .cover h1{font-size:28px;} }
 
-/* ---------- questions ---------- */
-.band{background:var(--band); border:1px solid var(--line); text-align:center;
-  font-weight:800; padding:9px 10px; margin:30px 0 6px;}
-.band.first{margin-top:6px;}
-.bandnote{text-align:center; color:var(--muted); font-size:14.5px; margin:0 0 10px;}
-.q{padding:16px 2px 8px; border-bottom:1px dashed #E4E2DA;}
-.qhead{display:flex; gap:11px;}
-.qnum{flex:0 0 31px; height:31px; border:2px solid var(--ink); border-radius:50%;
-  display:flex; align-items:center; justify-content:center; font-weight:800;
-  font-family:Cambria,'Times New Roman',serif;}
-.q.done .qnum{background:var(--ink); color:#fff;}
-.qtext{flex:1; padding-top:2px;}
-.opts{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin:13px 0 10px 42px;}
-@media(max-width:620px){ .opts{grid-template-columns:1fr; margin-left:0;} }
-.opt{display:flex; align-items:center; gap:10px; padding:9px 12px;
-  border:1.5px solid var(--line); border-radius:10px; background:#fff;
-  cursor:pointer; font:inherit; text-align:left; color:var(--ink);}
-.opt .L{flex:0 0 27px; height:27px; border-radius:7px; border:1.5px solid var(--line);
-  display:flex; align-items:center; justify-content:center; font-weight:800;
-  font-family:Cambria,serif;}
-.opt.sel{border-color:var(--pen); background:var(--pen-soft);}
-.opt.sel .L{background:var(--pen); border-color:var(--pen); color:#fff;}
-.opt:focus-visible{outline:3px solid #93C5FD; outline-offset:2px;}
-.tin{margin:12px 0 12px 42px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
-@media(max-width:620px){ .tin{margin-left:0;} }
-.tin label{font-weight:700;}
-.tin input{font:inherit; font-family:'Cambria Math',Cambria,serif; font-size:19px;
-  padding:9px 12px; border:1.5px solid var(--line); border-radius:10px; width:230px;}
-.tin input:focus{border-color:var(--pen); outline:none; box-shadow:0 0 0 3px var(--pen-soft);}
-.tin .hint{color:var(--muted); font-size:13.5px; flex-basis:100%;}
-.endline{text-align:center; font-weight:800; margin:30px 0 4px;}
-.meta{margin-top:26px; text-align:center; color:var(--muted); font-size:13px;}
+.btn{
+  font-family:var(--font-head); font-weight:600; border:none; border-radius:14px; cursor:pointer;
+  padding:13px 28px; font-size:16.5px; letter-spacing:.3px;
+  transition:transform .08s ease, box-shadow .15s ease, filter .15s ease;
+}
+.btn:active{transform:translateY(1px) scale(.985);}
+.btn:focus-visible{outline:3px solid var(--gold); outline-offset:2px;}
+.btn-gold{
+  background:linear-gradient(180deg,#F7B93C,var(--gold)); color:var(--navy-900);
+  box-shadow:0 4px 0 var(--gold-deep), 0 12px 22px -8px rgba(217,143,6,.55);
+}
+.btn-gold:hover{filter:brightness(1.04);}
+.btn-navy{
+  background:linear-gradient(180deg,#2B3F97,var(--navy)); color:#fff;
+  box-shadow:0 4px 0 var(--navy-900), 0 12px 22px -8px rgba(34,51,126,.5);
+}
+.btn-ghost{background:#fff; color:var(--navy-900); border:1.5px solid var(--line);}
+.btn-big{display:block; width:100%; font-size:20px; padding:17px;}
+.meta{margin-top:28px; text-align:center; color:var(--muted); font-size:12.5px;}
 
-/* ---------- result stamp ---------- */
-.stamp{width:196px; height:196px; border:6px double var(--red); border-radius:50%;
-  color:var(--red); display:flex; flex-direction:column; align-items:center;
-  justify-content:center; transform:rotate(-8deg); margin:18px auto 10px;
-  font-family:Cambria,'Times New Roman',serif;}
-.stamp .big{font-size:58px; font-weight:800; line-height:1;}
-.stamp .of{font-size:17px; letter-spacing:3px; margin-top:4px;}
+/* ================= invigilator bar ================= */
+#bar{
+  position:sticky; top:0; z-index:50;
+  background:linear-gradient(180deg,#1A2557,var(--navy-900));
+  border-bottom:3px solid var(--gold);
+  box-shadow:0 6px 20px rgba(15,20,50,.35);
+}
+#bar .in{
+  max-width:880px; margin:0 auto; display:flex; align-items:center; gap:16px;
+  padding:9px 16px; flex-wrap:wrap;
+}
+.tblock{display:flex; flex-direction:column; line-height:1.05; min-width:96px;}
+.tlabel{color:#9AA6D6; font-size:11px; font-weight:600; letter-spacing:1.5px; font-family:var(--font-head);}
+#timer{font-family:var(--font-score); font-size:27px; font-weight:700; color:#fff; letter-spacing:1.5px;}
+#timer.warn{color:#FF8A80; animation:tpulse 1s ease-in-out infinite;}
+@keyframes tpulse{50%{opacity:.55;}}
+#bubbles{display:flex; gap:6px; flex-wrap:wrap; align-items:center; flex:1; min-width:230px;}
+.bub{
+  width:27px; height:27px; border-radius:50%; border:2px solid rgba(255,255,255,.35);
+  background:transparent; color:#B9C2E8; cursor:pointer; padding:0;
+  font-family:var(--font-score); font-weight:600; font-size:12px;
+  display:flex; align-items:center; justify-content:center;
+  transition:background .15s, border-color .15s, color .15s, transform .1s;
+}
+.bub:hover{border-color:#fff; color:#fff; transform:scale(1.1);}
+.bub:focus-visible{outline:2.5px solid var(--gold); outline-offset:2px;}
+.bub.on{background:var(--gold); border-color:var(--gold); color:var(--navy-900);}
+.bub.gap{margin-left:12px;}
+.bar-right{display:flex; align-items:center; gap:12px; margin-left:auto;}
+#prog{color:#C7CFF2; font-size:14px; font-family:var(--font-score); font-weight:600; white-space:nowrap;}
+#btnSubmit{padding:9px 22px; font-size:15.5px;}
+@media(max-width:700px){
+  #bar .in{gap:10px 14px; padding:8px 12px;}
+  #bubbles{order:3; flex-basis:100%; min-width:0; padding-bottom:2px;}
+  .bub{width:24px; height:24px; font-size:11px;}
+  #timer{font-size:23px;}
+}
+
+/* ================= exam sheet ================= */
+.sheethead{display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+  margin:-6px 0 16px; flex-wrap:wrap;}
+.sheethead .l{font-family:var(--font-head); font-weight:600; color:var(--navy-900); font-size:17px;}
+.sheethead .r{color:var(--muted); font-size:13px;}
+.band{
+  position:relative; background:linear-gradient(90deg,var(--navy-900),var(--navy) 60%,var(--navy-mid));
+  color:#fff; font-family:var(--font-head); font-weight:600; font-size:17px;
+  text-align:center; padding:10px 14px; margin:34px 0 8px; border-radius:11px;
+  box-shadow:0 6px 14px -6px rgba(20,30,75,.45);
+}
+.band::before{content:""; position:absolute; left:0; top:0; bottom:0; width:7px;
+  background:var(--gold); border-radius:11px 0 0 11px;}
+.band.first{margin-top:8px;}
+.bandnote{text-align:center; color:var(--muted); font-size:14px; margin:0 0 16px;}
+
+.q{
+  background:var(--card); border:1.5px solid var(--card-line); border-radius:14px;
+  padding:18px 20px 14px; margin:0 0 14px; scroll-margin-top:120px;
+  transition:border-color .2s, box-shadow .2s;
+}
+.q:hover{border-color:#D8D2BC;}
+.q.done{border-color:#C9D3F2; box-shadow:0 0 0 1px #C9D3F2;}
+.qhead{display:flex; gap:13px;}
+.qnum{
+  flex:0 0 33px; height:33px; border-radius:50%;
+  border:2.5px solid var(--navy); color:var(--navy); background:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-score); font-weight:700; font-size:15px;
+  transition:background .2s, color .2s;
+}
+.q.done .qnum{background:var(--navy); color:#fff;}
+.qtext{flex:1; padding-top:3px; font-weight:500;}
+.opts{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0 6px 46px;}
+@media(max-width:640px){ .opts{grid-template-columns:1fr; margin-left:0;} }
+.opt{
+  display:flex; align-items:center; gap:11px; padding:10px 14px;
+  border:1.5px solid var(--card-line); border-radius:12px; background:#FDFCF8;
+  cursor:pointer; font:inherit; text-align:left; color:var(--ink);
+  transition:border-color .13s, background .13s, transform .08s;
+}
+.opt:hover{border-color:var(--navy-mid); background:#fff;}
+.opt:active{transform:scale(.985);}
+.opt:focus-visible{outline:3px solid var(--gold); outline-offset:2px;}
+.opt .L{
+  flex:0 0 28px; height:28px; border-radius:9px; border:1.5px solid #D9D3C0;
+  background:#fff; color:var(--navy);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-score); font-weight:700; font-size:14px;
+  transition:background .13s, color .13s, border-color .13s;
+}
+.opt.sel{border-color:var(--navy); background:var(--navy-soft);}
+.opt.sel .L{background:var(--navy); border-color:var(--navy); color:#fff;}
+.opt.sel::after{content:"\2713"; margin-left:auto; color:var(--navy); font-weight:800;}
+.tin{margin:14px 0 8px 46px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+@media(max-width:640px){ .tin{margin-left:0;} }
+.tin label{font-family:var(--font-head); font-weight:600; color:var(--navy-900); font-size:16px;}
+.tin input{
+  font-family:var(--font-math); font-size:20px; color:var(--ink);
+  padding:10px 14px; border:1.5px solid var(--card-line); border-radius:12px;
+  width:240px; background:#FDFCF8;
+}
+.tin input:focus{border-color:var(--navy); outline:none; box-shadow:0 0 0 3.5px var(--navy-soft); background:#fff;}
+.tin .hint{color:var(--muted); font-size:13px; flex-basis:100%;}
+.endline{
+  text-align:center; font-family:var(--font-head); font-weight:600; color:var(--navy-900);
+  margin:32px 0 4px; font-size:16.5px;
+}
+
+/* ================= result ================= */
+.rtitle{font-family:var(--font-head); font-weight:700; color:var(--navy-900);
+  font-size:26px; text-align:center; margin:2px 0 0;}
+.stamp{
+  width:206px; height:206px; border:6px double var(--red); border-radius:50%;
+  color:var(--red); display:flex; flex-direction:column; align-items:center; justify-content:center;
+  transform:rotate(-8deg); margin:22px auto 12px; font-family:var(--font-score);
+  background:radial-gradient(circle, rgba(214,57,46,.05), transparent 68%);
+}
+.stamp .big{font-size:62px; font-weight:700; line-height:1;}
+.stamp .of{font-size:15px; font-weight:600; letter-spacing:2px; margin-top:6px; font-family:var(--font-head);}
 @media (prefers-reduced-motion:no-preference){
-  .stamp{animation:stampin .5s cubic-bezier(.2,1.5,.4,1);}
+  .stamp{animation:stampin .55s cubic-bezier(.2,1.5,.4,1);}
   @keyframes stampin{0%{transform:rotate(-8deg) scale(2.1); opacity:0;}
     100%{transform:rotate(-8deg) scale(1); opacity:1;}}
 }
-.rmsg{text-align:center; font-size:19px; font-weight:800; margin:6px 0 2px;}
-.rsub{text-align:center; color:var(--muted); margin:0 0 16px;}
-.rnote{background:#FFFBEB; border:1px solid #FDE68A; border-radius:10px;
-  padding:12px 16px; font-size:15px; margin:0 0 20px;}
-.rbtns{display:flex; gap:10px; flex-wrap:wrap; justify-content:center;}
+.chip-record{
+  display:table; margin:0 auto 10px; background:linear-gradient(180deg,#F7B93C,var(--gold));
+  color:var(--navy-900); font-family:var(--font-head); font-weight:700; font-size:15px;
+  padding:5px 20px; border-radius:999px; box-shadow:0 3px 0 var(--gold-deep);
+}
+.rmsg{text-align:center; font-family:var(--font-head); font-weight:600; font-size:19.5px;
+  color:var(--navy-900); margin:4px 0 2px;}
+.rsub{text-align:center; color:var(--muted); margin:0 0 20px; font-size:15px;}
+.rnote{
+  background:var(--gold-soft); border:1px solid #EBD9A8; border-radius:12px;
+  padding:13px 18px; font-size:15px; margin:0 0 24px; color:#5B4A17;
+}
+.rbtns{display:flex; gap:12px; flex-wrap:wrap; justify-content:center;}
 
-/* ---------- modal ---------- */
-#modal{position:fixed; inset:0; background:rgba(15,23,42,.55); display:flex;
-  align-items:center; justify-content:center; z-index:100; padding:16px;}
-#modal .box{background:#fff; border-radius:14px; max-width:430px; width:100%;
-  padding:22px 22px 18px; box-shadow:0 20px 50px rgba(0,0,0,.3);}
-#modal h3{margin:0 0 8px;}
-#modal p{margin:0 0 16px;}
+/* confetti */
+.confetti{position:fixed; inset:0; pointer-events:none; z-index:200; overflow:hidden;}
+.confetti i{position:absolute; top:-24px; border-radius:2.5px; opacity:.95;
+  animation:cfall linear forwards;}
+@keyframes cfall{to{transform:translateY(112vh) rotate(760deg);}}
+
+/* ================= modal ================= */
+#modal{position:fixed; inset:0; background:rgba(16,22,52,.6); display:flex;
+  align-items:center; justify-content:center; z-index:100; padding:16px;
+  backdrop-filter:blur(2px);}
+#modal .box{
+  background:#FFFDF8; border-radius:18px; max-width:440px; width:100%;
+  padding:26px 26px 20px; box-shadow:0 24px 60px rgba(10,15,40,.45);
+  border-top:5px solid var(--gold);
+}
+#modal h3{margin:0 0 8px; font-family:var(--font-head); font-weight:600; color:var(--navy-900); font-size:20px;}
+#modal p{margin:0 0 18px; font-size:15.8px;}
 #modal .rbtns{justify-content:flex-end;}
+@media (prefers-reduced-motion:no-preference){
+  .cover>*{animation:rise .5s ease both;}
+  .cover>*:nth-child(2){animation-delay:.05s;} .cover>*:nth-child(3){animation-delay:.08s;}
+  .cover>*:nth-child(4){animation-delay:.11s;} .cover>*:nth-child(5){animation-delay:.14s;}
+  .cover>*:nth-child(6){animation-delay:.17s;} .cover>*:nth-child(7){animation-delay:.2s;}
+  .cover>*:nth-child(8){animation-delay:.23s;} .cover>*:nth-child(9){animation-delay:.26s;}
+  @keyframes rise{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+}
 </style>
 </head>
 <body>
@@ -127,12 +286,14 @@ body{background:var(--desk); color:var(--ink);
 <!-- ================= START ================= -->
 <div id="scr-start" class="wrap">
   <div class="paper cover">
+    <div class="seal"><span class="s1">บทที่</span><span class="s2">2</span><span class="s3">ค14101 &bull; ป.4 SMART</span></div>
     <h1>สนามซ้อมสอบก่อนสอบจริง</h1>
-    <h2>บทที่ 2 การบวกและการลบจำนวนนับที่มากกว่า 100,000</h2>
+    <h2>การบวกและการลบจำนวนนับที่มากกว่า 100,000</h2>
     <div class="sub">รายวิชา ค14101 คณิตศาสตร์ ชั้นประถมศึกษาปีที่ 4 (ห้องเรียน SMART) | ภาคเรียนที่ 1 ปีการศึกษา 2569</div>
-    <div class="rule"></div><div class="rule thin"></div>
-    <div class="inforow">
-      <div>15 ข้อ</div><div>30 คะแนน</div><div>60 นาที</div>
+    <div class="chips">
+      <span class="chip"><b>15</b> ข้อ</span>
+      <span class="chip">เต็ม <b>30</b> คะแนน</span>
+      <span class="chip">เวลา <b>60</b> นาที</span>
     </div>
     <div class="notice">
       <span class="title">คำชี้แจง</span>
@@ -145,11 +306,11 @@ body{background:var(--desk); color:var(--ink);
       </ol>
     </div>
     <div class="stats">
-      <div class="stat"><span class="v num" id="stN">0</span><span class="k">จำนวนรอบที่ทำ</span></div>
-      <div class="stat"><span class="v num" id="stBest">−</span><span class="k">คะแนนดีที่สุด</span></div>
-      <div class="stat"><span class="v num" id="stLast">−</span><span class="k">คะแนนรอบล่าสุด</span></div>
+      <div class="stat"><span class="v" id="stN">0</span><span class="k">จำนวนรอบที่ทำ</span></div>
+      <div class="stat best"><span class="v" id="stBest">&minus;</span><span class="k">คะแนนดีที่สุด</span></div>
+      <div class="stat"><span class="v" id="stLast">&minus;</span><span class="k">คะแนนรอบล่าสุด</span></div>
     </div>
-    <button class="btn btn-primary btn-big" id="btnStart">เริ่มจับเวลาและทำข้อสอบ</button>
+    <button class="btn btn-gold btn-big" id="btnStart">เริ่มจับเวลาและทำข้อสอบ</button>
     <div class="meta">โรงเรียนวาณิชย์นุกูล | ครูผู้สอน นายธรรมปพน ตันติรเสถียร (ครูนาย)</div>
   </div>
 </div>
@@ -157,9 +318,12 @@ body{background:var(--desk); color:var(--ink);
 <!-- ================= EXAM ================= -->
 <div id="scr-exam" class="hidden">
   <div id="bar"><div class="in">
-    <span id="timer">60:00</span>
-    <span id="prog">ตอบแล้ว 0/15 ข้อ</span>
-    <button class="btn btn-primary" id="btnSubmit">ส่งคำตอบ</button>
+    <div class="tblock"><span class="tlabel">เหลือเวลา</span><span id="timer">60:00</span></div>
+    <div id="bubbles" aria-label="ความคืบหน้าการตอบ แตะเพื่อไปยังข้อนั้น"></div>
+    <div class="bar-right">
+      <span id="prog">0/15</span>
+      <button class="btn btn-gold" id="btnSubmit">ส่งคำตอบ</button>
+    </div>
   </div></div>
   <div class="wrap"><div class="paper" id="paperEl"></div></div>
 </div>
@@ -167,13 +331,14 @@ body{background:var(--desk); color:var(--ink);
 <!-- ================= RESULT ================= -->
 <div id="scr-result" class="wrap hidden">
   <div class="paper">
-    <h1 class="center" style="font-size:23px;margin:0;">ผลการซ้อมสอบ</h1>
+    <h1 class="rtitle">ผลการซ้อมสอบ</h1>
     <div class="stamp"><span class="big num" id="rScore">0</span><span class="of">เต็ม 30 คะแนน</span></div>
+    <div class="chip-record hidden" id="rChip">สถิติใหม่!</div>
     <p class="rmsg" id="rMsg"></p>
     <p class="rsub" id="rSub"></p>
     <div class="rnote">ระบบไม่แสดงเฉลยและไม่บอกว่าข้อใดถูกหรือผิด — กลับไปทบทวนเทคนิคของแต่ละหัวข้อ แล้วเริ่มชุดใหม่ โจทย์จะสุ่มเปลี่ยนทุกครั้ง</div>
     <div class="rbtns">
-      <button class="btn btn-primary" id="btnAgain">ทำชุดใหม่ทันที</button>
+      <button class="btn btn-navy" id="btnAgain">ทำชุดใหม่ทันที</button>
       <button class="btn btn-ghost" id="btnHome">กลับหน้าแรก</button>
     </div>
   </div>
@@ -186,7 +351,7 @@ body{background:var(--desk); color:var(--ink);
     <p id="mText"></p>
     <div class="rbtns">
       <button class="btn btn-ghost" id="mBack">กลับไปทำต่อ</button>
-      <button class="btn btn-primary" id="mOk">ยืนยันส่งคำตอบ</button>
+      <button class="btn btn-navy" id="mOk">ยืนยันส่งคำตอบ</button>
     </div>
   </div>
 </div>
@@ -443,6 +608,7 @@ function renderExam(){
   p.innerHTML = '';
   const add = html => { const d = document.createElement('div'); d.innerHTML = html; return p.appendChild(d.firstElementChild); };
 
+  add(`<div class="sheethead"><span class="l">สนามซ้อมสอบ &mdash; บทที่ 2</span><span class="r">ค14101 คณิตศาสตร์ | ป.4 (SMART)</span></div>`);
   add(`<div class="band first">ตอนที่ 1 แบบเลือกตอบ จำนวน 10 ข้อ ข้อละ 1 คะแนน</div>`);
   add(`<p class="bandnote">แตะเลือกคำตอบที่ถูกต้องที่สุดเพียงคำตอบเดียว (เปลี่ยนคำตอบได้จนกว่าจะกดส่ง)</p>`);
 
@@ -484,8 +650,28 @@ function renderExam(){
     });
   });
 
-  add(`<p class="endline">***** จบชุดโจทย์ — ตรวจทานให้ครบทุกข้อก่อนกดส่งคำตอบ *****</p>`);
+  add(`<p class="endline">***** จบชุดโจทย์ &mdash; ตรวจทานให้ครบทุกข้อก่อนกดส่งคำตอบ *****</p>`);
   add(`<p class="meta">สนามซ้อมสอบบทที่ 2 | ค14101 คณิตศาสตร์ ป.4 (SMART) | โรงเรียนวาณิชย์นุกูล</p>`);
+
+  buildBubbles();
+}
+
+/* ---------------- OMR bubble strip ---------------- */
+function buildBubbles(){
+  const box = $('bubbles');
+  box.innerHTML = '';
+  for(let i = 0; i < 15; i++){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'bub' + (i === 10 ? ' gap' : '');
+    b.textContent = i < 10 ? i + 1 : i - 9;
+    b.title = (i < 10 ? 'ตอนที่ 1 ข้อ ' + (i + 1) : 'ตอนที่ 2 ข้อ ' + (i - 9));
+    b.addEventListener('click', () => {
+      const el = $(i < 10 ? 'mc' + i : 'ty' + (i - 10));
+      if(el) el.scrollIntoView({ behavior:'smooth', block:'center' });
+    });
+    box.appendChild(b);
+  }
 }
 
 function cleanNum(s){
@@ -501,7 +687,12 @@ function answeredCount(){
 }
 
 function updateProg(){
-  $('prog').textContent = `ตอบแล้ว ${answeredCount()}/15 ข้อ`;
+  $('prog').textContent = `${answeredCount()}/15`;
+  const bubs = $('bubbles').children;
+  for(let i = 0; i < 15; i++){
+    const on = i < 10 ? mcSel[i] !== null : cleanNum(typedVal[i - 10]) !== null;
+    if(bubs[i]) bubs[i].classList.toggle('on', on);
+  }
 }
 
 /* ---------------- timer ---------------- */
@@ -556,9 +747,33 @@ function finish(){
   else if(score >= 21) msg = 'ดีมาก ใกล้เต็มที่แล้ว ทบทวนอีกเล็กน้อยแล้วลองชุดใหม่';
   else if(score >= 15) msg = 'พอใช้ กลับไปทบทวนเทคนิคแต่ละหัวข้อ แล้วมาท้าทายอีกครั้ง';
   else msg = 'ยังไม่พร้อม ทบทวนเอกสารประกอบการสอนให้แม่นก่อน แล้วลองใหม่';
-  $('rMsg').textContent = msg + (isRecord ? ' — สถิติใหม่!' : '');
+  $('rMsg').textContent = msg;
+  $('rChip').classList.toggle('hidden', !isRecord);
   $('rSub').textContent = `ใช้เวลา ${fmtTime(used)} นาที | ทำมาแล้วทั้งหมด ${newStats.n} รอบ | คะแนนดีที่สุด ${newStats.best} / 30`;
   show('scr-result');
+  if(isRecord || score === 30) confetti();
+}
+
+/* ---------------- confetti (record celebration) ---------------- */
+function confetti(){
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('div');
+  c.className = 'confetti';
+  document.body.appendChild(c);
+  const colors = ['#F0A81C', '#22337E', '#D6392E', '#8FB1FF', '#FFD98A', '#3A4FA8'];
+  for(let i = 0; i < 48; i++){
+    const p = document.createElement('i');
+    const size = 6 + Math.random() * 7;
+    p.style.left = (Math.random() * 100) + 'vw';
+    p.style.width = size + 'px';
+    p.style.height = (size * 1.5) + 'px';
+    p.style.background = colors[i % colors.length];
+    p.style.animationDelay = (Math.random() * 0.7) + 's';
+    p.style.animationDuration = (2.3 + Math.random() * 1.5) + 's';
+    p.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+    c.appendChild(p);
+  }
+  setTimeout(() => c.remove(), 4600);
 }
 
 /* ---------------- submit modal ---------------- */
