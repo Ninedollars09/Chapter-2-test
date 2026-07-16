@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สนามซ้อมสอบ บทที่ 2 | ค14101 ป.4 SMART</title>
+<style>
+:root{
+  --desk:#E7E1D4; --paper:#FFFFFF; --ink:#1F2937; --muted:#6B7280;
+  --pen:#1D4ED8; --pen-soft:#EFF4FF; --band:#EBECEF; --line:#C9CDD4;
+  --red:#DC2626; --paper-edge:#D8D3C6;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{background:var(--desk); color:var(--ink);
+  font-family:'Sarabun','Leelawadee UI','Segoe UI',Tahoma,sans-serif;
+  font-size:17px; line-height:1.6;}
+.math{font-family:'Cambria Math',Cambria,'Times New Roman',serif; font-size:1.06em;}
+.num{font-family:'Cambria Math',Cambria,'Times New Roman',serif;}
+.hidden{display:none !important;}
+.wrap{max-width:860px; margin:0 auto; padding:26px 14px 70px;}
+.paper{background:var(--paper); border:1px solid var(--paper-edge); border-radius:6px;
+  box-shadow:0 12px 32px rgba(60,50,30,.14); padding:34px 36px 42px;}
+@media(max-width:620px){ .paper{padding:22px 16px 30px;} .wrap{padding-top:14px;} }
+
+/* ---------- cover ---------- */
+.cover h1{font-size:25px; margin:0; text-align:center;}
+.cover h2{font-size:21px; margin:2px 0 0; text-align:center;}
+.cover .sub{text-align:center; color:var(--muted); margin-top:4px; font-size:15.5px;}
+.rule{height:2.5px; background:var(--ink); margin:16px 0 3px;}
+.rule.thin{height:1px; margin:0 0 16px;}
+.inforow{display:flex; border:1.5px solid var(--ink); margin:6px 0 18px;}
+.inforow>div{flex:1; text-align:center; padding:9px 4px; font-weight:700;}
+.inforow>div+div{border-left:1.5px solid var(--ink);}
+.notice{border:1.5px solid var(--ink); padding:14px 18px; margin:0 0 18px;}
+.notice .title{display:block; font-weight:800; margin-bottom:6px;}
+.notice ol{margin:0; padding-left:22px;}
+.notice li{margin:5px 0;}
+.stats{display:flex; gap:10px; margin:0 0 22px;}
+.stat{flex:1; background:#F7F5EF; border:1px solid var(--line); border-radius:10px;
+  text-align:center; padding:10px 6px;}
+.stat .v{display:block; font-size:24px; font-weight:800; line-height:1.2;}
+.stat .k{font-size:13.5px; color:var(--muted);}
+.btn{font:inherit; font-weight:800; border:none; border-radius:12px; cursor:pointer;
+  padding:13px 26px; transition:transform .06s ease;}
+.btn:active{transform:scale(.97);}
+.btn:focus-visible{outline:3px solid #93C5FD; outline-offset:2px;}
+.btn-primary{background:var(--pen); color:#fff; box-shadow:0 4px 12px rgba(29,78,216,.35);}
+.btn-ghost{background:#fff; color:var(--ink); border:1.5px solid var(--line);}
+.btn-big{display:block; width:100%; font-size:20px; padding:16px;}
+.center{text-align:center;}
+
+/* ---------- exam bar (invigilator strip) ---------- */
+#bar{position:sticky; top:0; z-index:50; background:#1F2937; color:#fff;
+  box-shadow:0 2px 12px rgba(0,0,0,.28);}
+#bar .in{max-width:860px; margin:0 auto; display:flex; align-items:center; gap:14px;
+  padding:10px 14px;}
+#timer{font-family:'Cambria Math',Cambria,'Times New Roman',serif;
+  font-size:25px; font-weight:800; letter-spacing:1px; min-width:96px;}
+#timer.warn{color:#F87171;}
+#prog{color:#CBD5E1; font-size:15px;}
+#btnSubmit{margin-left:auto; padding:9px 20px;}
+
+/* ---------- questions ---------- */
+.band{background:var(--band); border:1px solid var(--line); text-align:center;
+  font-weight:800; padding:9px 10px; margin:30px 0 6px;}
+.band.first{margin-top:6px;}
+.bandnote{text-align:center; color:var(--muted); font-size:14.5px; margin:0 0 10px;}
+.q{padding:16px 2px 8px; border-bottom:1px dashed #E4E2DA;}
+.qhead{display:flex; gap:11px;}
+.qnum{flex:0 0 31px; height:31px; border:2px solid var(--ink); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-weight:800;
+  font-family:Cambria,'Times New Roman',serif;}
+.q.done .qnum{background:var(--ink); color:#fff;}
+.qtext{flex:1; padding-top:2px;}
+.opts{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin:13px 0 10px 42px;}
+@media(max-width:620px){ .opts{grid-template-columns:1fr; margin-left:0;} }
+.opt{display:flex; align-items:center; gap:10px; padding:9px 12px;
+  border:1.5px solid var(--line); border-radius:10px; background:#fff;
+  cursor:pointer; font:inherit; text-align:left; color:var(--ink);}
+.opt .L{flex:0 0 27px; height:27px; border-radius:7px; border:1.5px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-weight:800;
+  font-family:Cambria,serif;}
+.opt.sel{border-color:var(--pen); background:var(--pen-soft);}
+.opt.sel .L{background:var(--pen); border-color:var(--pen); color:#fff;}
+.opt:focus-visible{outline:3px solid #93C5FD; outline-offset:2px;}
+.tin{margin:12px 0 12px 42px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+@media(max-width:620px){ .tin{margin-left:0;} }
+.tin label{font-weight:700;}
+.tin input{font:inherit; font-family:'Cambria Math',Cambria,serif; font-size:19px;
+  padding:9px 12px; border:1.5px solid var(--line); border-radius:10px; width:230px;}
+.tin input:focus{border-color:var(--pen); outline:none; box-shadow:0 0 0 3px var(--pen-soft);}
+.tin .hint{color:var(--muted); font-size:13.5px; flex-basis:100%;}
+.endline{text-align:center; font-weight:800; margin:30px 0 4px;}
+.meta{margin-top:26px; text-align:center; color:var(--muted); font-size:13px;}
+
+/* ---------- result stamp ---------- */
+.stamp{width:196px; height:196px; border:6px double var(--red); border-radius:50%;
+  color:var(--red); display:flex; flex-direction:column; align-items:center;
+  justify-content:center; transform:rotate(-8deg); margin:18px auto 10px;
+  font-family:Cambria,'Times New Roman',serif;}
+.stamp .big{font-size:58px; font-weight:800; line-height:1;}
+.stamp .of{font-size:17px; letter-spacing:3px; margin-top:4px;}
+@media (prefers-reduced-motion:no-preference){
+  .stamp{animation:stampin .5s cubic-bezier(.2,1.5,.4,1);}
+  @keyframes stampin{0%{transform:rotate(-8deg) scale(2.1); opacity:0;}
+    100%{transform:rotate(-8deg) scale(1); opacity:1;}}
+}
+.rmsg{text-align:center; font-size:19px; font-weight:800; margin:6px 0 2px;}
+.rsub{text-align:center; color:var(--muted); margin:0 0 16px;}
+.rnote{background:#FFFBEB; border:1px solid #FDE68A; border-radius:10px;
+  padding:12px 16px; font-size:15px; margin:0 0 20px;}
+.rbtns{display:flex; gap:10px; flex-wrap:wrap; justify-content:center;}
+
+/* ---------- modal ---------- */
+#modal{position:fixed; inset:0; background:rgba(15,23,42,.55); display:flex;
+  align-items:center; justify-content:center; z-index:100; padding:16px;}
+#modal .box{background:#fff; border-radius:14px; max-width:430px; width:100%;
+  padding:22px 22px 18px; box-shadow:0 20px 50px rgba(0,0,0,.3);}
+#modal h3{margin:0 0 8px;}
+#modal p{margin:0 0 16px;}
+#modal .rbtns{justify-content:flex-end;}
+</style>
+</head>
+<body>
+
+<!-- ================= START ================= -->
+<div id="scr-start" class="wrap">
+  <div class="paper cover">
+    <h1>สนามซ้อมสอบก่อนสอบจริง</h1>
+    <h2>บทที่ 2 การบวกและการลบจำนวนนับที่มากกว่า 100,000</h2>
+    <div class="sub">รายวิชา ค14101 คณิตศาสตร์ ชั้นประถมศึกษาปีที่ 4 (ห้องเรียน SMART) | ภาคเรียนที่ 1 ปีการศึกษา 2569</div>
+    <div class="rule"></div><div class="rule thin"></div>
+    <div class="inforow">
+      <div>15 ข้อ</div><div>30 คะแนน</div><div>60 นาที</div>
+    </div>
+    <div class="notice">
+      <span class="title">คำชี้แจง</span>
+      <ol>
+        <li>โจทย์แบ่งเป็น 2 ตอน — ตอนที่ 1 เลือกตอบ A, B, C, D จำนวน 10 ข้อ (ข้อละ 1 คะแนน) และตอนที่ 2 พิมพ์คำตอบเป็นตัวเลข จำนวน 5 ข้อ (ข้อละ 4 คะแนน)</li>
+        <li>จับเวลา 60 นาทีเหมือนสอบจริง เมื่อหมดเวลาระบบจะส่งคำตอบให้อัตโนมัติ</li>
+        <li>เมื่อส่งคำตอบแล้ว ระบบจะแสดง<b>เฉพาะคะแนนรวม</b> ไม่บอกว่าข้อใดถูกหรือผิด และไม่มีเฉลย</li>
+        <li>โจทย์สุ่มใหม่ทุกครั้งที่เริ่ม ทำซ้ำกี่รอบก็ได้เพื่อทำคะแนนให้ดีขึ้น</li>
+        <li>เตรียมกระดาษทดและดินสอไว้ข้างตัวก่อนเริ่มทำ</li>
+      </ol>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="v num" id="stN">0</span><span class="k">จำนวนรอบที่ทำ</span></div>
+      <div class="stat"><span class="v num" id="stBest">−</span><span class="k">คะแนนดีที่สุด</span></div>
+      <div class="stat"><span class="v num" id="stLast">−</span><span class="k">คะแนนรอบล่าสุด</span></div>
+    </div>
+    <button class="btn btn-primary btn-big" id="btnStart">เริ่มจับเวลาและทำข้อสอบ</button>
+    <div class="meta">โรงเรียนวาณิชย์นุกูล | ครูผู้สอน นายธรรมปพน ตันติรเสถียร (ครูนาย)</div>
+  </div>
+</div>
+
+<!-- ================= EXAM ================= -->
+<div id="scr-exam" class="hidden">
+  <div id="bar"><div class="in">
+    <span id="timer">60:00</span>
+    <span id="prog">ตอบแล้ว 0/15 ข้อ</span>
+    <button class="btn btn-primary" id="btnSubmit">ส่งคำตอบ</button>
+  </div></div>
+  <div class="wrap"><div class="paper" id="paperEl"></div></div>
+</div>
+
+<!-- ================= RESULT ================= -->
+<div id="scr-result" class="wrap hidden">
+  <div class="paper">
+    <h1 class="center" style="font-size:23px;margin:0;">ผลการซ้อมสอบ</h1>
+    <div class="stamp"><span class="big num" id="rScore">0</span><span class="of">เต็ม 30 คะแนน</span></div>
+    <p class="rmsg" id="rMsg"></p>
+    <p class="rsub" id="rSub"></p>
+    <div class="rnote">ระบบไม่แสดงเฉลยและไม่บอกว่าข้อใดถูกหรือผิด — กลับไปทบทวนเทคนิคของแต่ละหัวข้อ แล้วเริ่มชุดใหม่ โจทย์จะสุ่มเปลี่ยนทุกครั้ง</div>
+    <div class="rbtns">
+      <button class="btn btn-primary" id="btnAgain">ทำชุดใหม่ทันที</button>
+      <button class="btn btn-ghost" id="btnHome">กลับหน้าแรก</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL ================= -->
+<div id="modal" class="hidden">
+  <div class="box">
+    <h3>ยืนยันการส่งคำตอบ</h3>
+    <p id="mText"></p>
+    <div class="rbtns">
+      <button class="btn btn-ghost" id="mBack">กลับไปทำต่อ</button>
+      <button class="btn btn-primary" id="mOk">ยืนยันส่งคำตอบ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   GEN-START  (pure logic — no DOM below this line until GEN-END)
+   ============================================================ */
+const fmt = n => n.toLocaleString('en-US');
+const ri = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const pick = arr => arr[ri(0, arr.length - 1)];
+function shuffle(a){ const b = a.slice();
+  for(let i = b.length - 1; i > 0; i--){ const j = ri(0, i); [b[i], b[j]] = [b[j], b[i]]; }
+  return b; }
+
+/* build 4 unique positive options containing the answer */
+function buildOpts(ans, distractors, unit){
+  const s = new Set([ans]);
+  for(const d of distractors){
+    if(s.size === 4) break;
+    if(Number.isInteger(d) && d > 0 && !s.has(d)) s.add(d);
+  }
+  let k = 1;
+  while(s.size < 4){
+    const c1 = ans + unit * k;
+    if(s.size < 4 && c1 > 0 && !s.has(c1)) s.add(c1);
+    const c2 = ans - unit * k;
+    if(s.size < 4 && c2 > 0 && !s.has(c2)) s.add(c2);
+    k++;
+  }
+  const vals = shuffle([...s]);
+  return { vals, ci: vals.indexOf(ans) };
+}
+
+const SUMDIFF_CTX = [
+  { a:'พี่', b:'น้อง', thing:'เงิน', unit:'บาท' },
+  { a:'หมู่บ้านแห่งแรก', b:'หมู่บ้านแห่งที่สอง', thing:'ประชากร', unit:'คน' },
+  { a:'สวนแห่งแรก', b:'สวนแห่งที่สอง', thing:'ต้นไม้', unit:'ต้น' },
+  { a:'โรงงาน ก.', b:'โรงงาน ข.', thing:'สินค้า', unit:'ชิ้น' },
+  { a:'ฟาร์ม ก.', b:'ฟาร์ม ข.', thing:'ไก่', unit:'ตัว' },
+  { a:'โรงเรียนแห่งแรก', b:'โรงเรียนแห่งที่สอง', thing:'หนังสือ', unit:'เล่ม' },
+];
+
+/* ---------- ตอนที่ 1 (MC) ---------- */
+function g1(){ // จับคู่หาเลขกลม
+  const rA = pick([200, 300, 400]) * 1000, rB = pick([100, 200]) * 1000;
+  const a = ri(1, rA/1000 - 1) * 1000, b = rA - a;
+  const c = ri(1, rB/1000 - 1) * 1000, d = rB - c;
+  const parts = shuffle([a, b, c, d]);
+  const ans = rA + rB;
+  const o = buildOpts(ans, [ans + 10000, ans - 10000, ans + 1000], 10000);
+  return { kind:'g1', parts, ans, ...o,
+    html:`จงหาผลบวกของ <span class="math">${parts.map(fmt).join(' + ')}</span>` };
+}
+
+function g2(){ // Compensation (บวก)
+  const near = pick([100000, 200000]), d = ri(1, 4);
+  const base = ri(120, 780) * 1000 + ri(111, 999);
+  const adder = near - d, ans = base + adder;
+  const o = buildOpts(ans, [ans + d, ans + 2*d, ans - d], 1);
+  return { kind:'g2', base, adder, ans, ...o,
+    html:`จงหาผลบวกของ <span class="math">${fmt(base)} + ${fmt(adder)}</span>` };
+}
+
+function g3(){ // การลบเป็นระยะห่าง
+  const R = pick([100, 200, 300, 400, 500]) * 1000;
+  const a = ri(1, 5), b = ri(1, 5);
+  const big = R + a, small = R - b, ans = a + b;
+  const o = buildOpts(ans, [ans - 1, ans + 1, ans + 2], 1);
+  return { kind:'g3', big, small, ans, ...o,
+    html:`จงหาผลลบของ <span class="math">${fmt(big)} \u2212 ${fmt(small)}</span>` };
+}
+
+function g4(){ // ปริศนาตัวเลข A + B
+  let P, Q, A, B;
+  do{
+    P = ri(100, 849); Q = ri(100, 999 - P);
+    A = Math.floor(P / 10) % 10; B = Math.floor(Q / 10) % 10;
+  }while(A < 1 || B < 1);
+  const res = P + Q, ans = A + B;
+  const swing = ans <= 8 ? ans + 10 : ans - 10;
+  const o = buildOpts(ans, [ans + 1, ans - 1, swing], 1);
+  const hP = Math.floor(P/100), uP = P % 10, hQ = Math.floor(Q/100), uQ = Q % 10;
+  return { kind:'g4', P, Q, res, ans, ...o,
+    html:`กำหนดให้ <span class="math">${hP}A${uP} + ${hQ}B${uQ} = ${res}</span> โดย A และ B แทนเลขโดด จงหาค่าของ <span class="math">A + B</span>` };
+}
+
+function g5(){ // คิดย้อนกลับ 2 ขั้น
+  const box = ri(20, 90) * 1000;
+  const a = ri(11, 89) * 100, b = ri(11, 89) * 100;
+  const c = box + a - b, ans = box;
+  const o = buildOpts(ans, [c + b + a, c - b + a, c - b - a], 1000);
+  return { kind:'g5', box, a, b, c, ans, ...o,
+    html:`กำหนดให้ <span class="math">(\u25A1 + ${fmt(a)}) \u2212 ${fmt(b)} = ${fmt(c)}</span> จงหาจำนวนใน \u25A1` };
+}
+
+function sumDiffGen(kind, excludeCtx){
+  let ctx;
+  do{ ctx = pick(SUMDIFF_CTX); }while(excludeCtx && ctx.a === excludeCtx.a);
+  const S = ri(20, 90) * 10000;
+  const D = ri(2, Math.floor(S / 10000) - 2) * 10000;
+  const big = (S + D) / 2, small = (S - D) / 2;
+  const askBig = Math.random() < 0.5;
+  const ans = askBig ? big : small;
+  const who = askBig ? ctx.a : ctx.b;
+  const html = `${ctx.a}และ${ctx.b}มี${ctx.thing}รวมกัน <span class="num">${fmt(S)}</span> ${ctx.unit} `
+    + `โดย${ctx.a}มี${ctx.thing}มากกว่า${ctx.b} <span class="num">${fmt(D)}</span> ${ctx.unit} `
+    + `${who}มี${ctx.thing}กี่${ctx.unit}`;
+  return { kind, ctx, S, D, big, small, askBig, ans, html };
+}
+
+function g6(){ // ผลรวม-ผลต่าง (MC)
+  const q = sumDiffGen('g6', null);
+  const other = q.askBig ? q.small : q.big;
+  const o = buildOpts(q.ans, [other, q.S / 2, q.S - q.D], 10000);
+  return { ...q, ...o };
+}
+
+function g7(){ // โจทย์ซ้อนทับ
+  const it = pick([
+    { name:'ท่อนไม้', cls:'ท่อน' }, { name:'ริบบิ้น', cls:'เส้น' },
+    { name:'เชือก', cls:'เส้น' }, { name:'ผ้า', cls:'ผืน' },
+  ]);
+  const n = ri(3, 5), L = ri(80, 300) * 1000, v = ri(2, 12) * 1000;
+  const ans = n * L - (n - 1) * v;
+  const o = buildOpts(ans, [n * L, n * L - n * v, n * L - v], 1000);
+  return { kind:'g7', n, L, v, ans, ...o,
+    html:`${it.name} <span class="num">${n}</span> ${it.cls} ยาว${it.cls}ละ <span class="num">${fmt(L)}</span> มิลลิเมตร `
+      + `นำมาต่อกันเป็นแนวเดียว โดยมีส่วนซ้อนทับที่จุดต่อแต่ละจุด <span class="num">${fmt(v)}</span> มิลลิเมตร `
+      + `ความยาวรวมทั้งหมดเป็นกี่มิลลิเมตร` };
+}
+
+function g8(){ // ปลูกต้นไม้ / ปักเสา (ปลายทั้งสองข้าง)
+  const ctx = pick([
+    { v:'ปลูกต้นไม้', place:'ตามแนวรั้วเส้นตรง' },
+    { v:'ปักเสาธง', place:'ตามแนวทางเดินเส้นตรง' },
+    { v:'ปักเสาไฟฟ้า', place:'ตามแนวถนนเส้นตรง' },
+  ]);
+  const gap = pick([4, 5, 8, 10, 12, 20, 25]), k = ri(5, 12);
+  const len = gap * k, ans = k + 1;
+  const o = buildOpts(ans, [k, k + 2, k - 1], 1);
+  return { kind:'g8', gap, k, len, ans, ...o,
+    html:`${ctx.v}${ctx.place}ยาว <span class="num">${len}</span> เมตร โดยเว้นระยะห่างกันต้นละ `
+      + `<span class="num">${gap}</span> เมตร และปลูกหรือปักที่ปลายทั้งสองข้าง จะได้ทั้งหมดกี่ต้น` };
+}
+
+function g9(){ // บัตรตัวเลข — ผลบวกมากที่สุด
+  const digits = shuffle([1,2,3,4,5,6,7,8,9]).slice(0, 4);
+  const s = [...digits].sort((x, y) => y - x);
+  const ans = 10 * (s[0] + s[1]) + s[2] + s[3];
+  const o = buildOpts(ans, [
+    10 * (s[0] + s[2]) + s[1] + s[3],
+    10 * (s[0] + s[3]) + s[1] + s[2],
+    10 * (s[1] + s[2]) + s[0] + s[3],
+  ], 2);
+  const disp = [...digits].sort((x, y) => x - y);
+  return { kind:'g9', digits, ans, ...o,
+    html:`นำบัตรตัวเลข <span class="num">${disp.join(', ')}</span> มาสร้างจำนวนสองหลักสองจำนวน `
+      + `โดยใช้บัตรครบทุกใบ ใบละหนึ่งครั้ง ผลบวกที่มากที่สุดที่เป็นไปได้ของจำนวนทั้งสองเท่ากับเท่าใด` };
+}
+
+function g10(){ // คิดย้อนกลับ + Compensation
+  const near = pick([100000, 200000]), kk = ri(1, 4);
+  const adder = near - kk;
+  const x = ri(120, 700) * 1000 + ri(111, 999);
+  const result = x + adder, ans = x;
+  const o = buildOpts(ans, [x - kk, x + kk, x - 2*kk], 1);
+  return { kind:'g10', x, adder, result, ans, ...o,
+    html:`จำนวนหนึ่งบวกกับ <span class="num">${fmt(adder)}</span> แล้วได้ผลลัพธ์เท่ากับ `
+      + `<span class="num">${fmt(result)}</span> จำนวนเดิมคือจำนวนใด` };
+}
+
+/* ---------- ตอนที่ 2 (พิมพ์คำตอบ) ---------- */
+function t1(){ // จับคู่หาเลขกลม (เติมคำตอบ)
+  const rA = pick([300, 400, 500]) * 1000, rB = pick([100, 200]) * 1000;
+  const a = ri(1, rA/1000 - 1) * 1000, b = rA - a;
+  const c = ri(1, rB/1000 - 1) * 1000, d = rB - c;
+  const parts = shuffle([a, b, c, d]);
+  const ans = rA + rB;
+  return { kind:'t1', parts, ans,
+    html:`จงหาผลบวกของ <span class="math">${parts.map(fmt).join(' + ')}</span> (แนะนำให้ใช้เทคนิคการจับคู่หาเลขกลม)` };
+}
+
+function t2(){ // ปริศนาตัวเลข — เลขโดดที่หายไปในโจทย์การลบ
+  const M = ri(300, 950), K = ri(120, M - 115);
+  const Rr = M - K;
+  const tens = Math.floor(M / 10) % 10;
+  const h = Math.floor(M / 100), u = M % 10;
+  return { kind:'t2', M, K, Rr, ans: tens,
+    html:`กำหนดให้ <span class="math">${h}\u25A1${u} \u2212 ${K} = ${Rr}</span> จงหาเลขโดดใน \u25A1` };
+}
+
+function t3(){ // คิดย้อนกลับ 3 ขั้น
+  const box = ri(15, 85) * 1000;
+  const a = ri(12, 88) * 100, b = ri(12, 88) * 100, c = ri(12, 88) * 100;
+  const r = box + a - b + c;
+  return { kind:'t3', box, a, b, c, r, ans: box,
+    html:`กำหนดให้ <span class="math">((\u25A1 + ${fmt(a)}) \u2212 ${fmt(b)}) + ${fmt(c)} = ${fmt(r)}</span> จงหาจำนวนใน \u25A1` };
+}
+
+function t4(excludeCtx){ // ผลรวม-ผลต่าง (เติมคำตอบ)
+  return sumDiffGen('t4', excludeCtx);
+}
+
+function t5(){ // โจทย์อายุ — ผลต่างคงที่
+  const pair = pick([['พ่อ','ลูก'], ['แม่','ลูก'], ['ลุง','หลาน'], ['ป้า','หลาน']]);
+  const C = ri(8, 12), y = ri(12, 26);
+  const Pg = 2 * C + y;
+  return { kind:'t5', Pg, C, ans: y,
+    html:`ปัจจุบัน${pair[0]}อายุ <span class="num">${Pg}</span> ปี ${pair[1]}อายุ <span class="num">${C}</span> ปี `
+      + `อีกกี่ปี${pair[0]}จะมีอายุเป็น 2 เท่าของอายุ${pair[1]} (ตอบเป็นจำนวนปี)` };
+}
+
+function buildExam(){
+  const q6 = g6();
+  return {
+    mc: [g1(), g2(), g3(), g4(), g5(), q6, g7(), g8(), g9(), g10()],
+    typed: [t1(), t2(), t3(), t4(q6.ctx), t5()],
+  };
+}
+/* ============================================================
+   GEN-END
+   ============================================================ */
+
+/* ---------------- app state & DOM ---------------- */
+const $ = id => document.getElementById(id);
+const EXAM_SECONDS = 60 * 60;
+const KEY = 'ch2_exam_prep_stats_v1';
+let memStats = { n:0, best:null, last:null };
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem(KEY)) || { n:0, best:null, last:null }; }
+         catch(e){ return memStats; } },
+  set(v){ try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){ memStats = v; } },
+};
+
+let exam = null, mcSel = [], typedVal = [], remain = EXAM_SECONDS, tick = null;
+
+function refreshStats(){
+  const s = store.get();
+  $('stN').textContent = s.n;
+  $('stBest').textContent = s.best === null ? '\u2212' : s.best + ' / 30';
+  $('stLast').textContent = s.last === null ? '\u2212' : s.last + ' / 30';
+}
+
+function show(id){
+  ['scr-start', 'scr-exam', 'scr-result'].forEach(x => $(x).classList.add('hidden'));
+  $(id).classList.remove('hidden');
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- render exam paper ---------------- */
+function renderExam(){
+  const p = $('paperEl');
+  p.innerHTML = '';
+  const add = html => { const d = document.createElement('div'); d.innerHTML = html; return p.appendChild(d.firstElementChild); };
+
+  add(`<div class="band first">ตอนที่ 1 แบบเลือกตอบ จำนวน 10 ข้อ ข้อละ 1 คะแนน</div>`);
+  add(`<p class="bandnote">แตะเลือกคำตอบที่ถูกต้องที่สุดเพียงคำตอบเดียว (เปลี่ยนคำตอบได้จนกว่าจะกดส่ง)</p>`);
+
+  exam.mc.forEach((q, i) => {
+    const card = add(`<div class="q" id="mc${i}">
+      <div class="qhead"><span class="qnum">${i + 1}</span><div class="qtext">${q.html}</div></div>
+      <div class="opts"></div></div>`);
+    const box = card.querySelector('.opts');
+    q.vals.forEach((v, j) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt';
+      b.innerHTML = `<span class="L">${'ABCD'[j]}</span><span class="num">${fmt(v)}</span>`;
+      b.addEventListener('click', () => {
+        mcSel[i] = j;
+        box.querySelectorAll('.opt').forEach((el, k) => el.classList.toggle('sel', k === j));
+        card.classList.add('done');
+        updateProg();
+      });
+      box.appendChild(b);
+    });
+  });
+
+  add(`<div class="band">ตอนที่ 2 เติมคำตอบ จำนวน 5 ข้อ ข้อละ 4 คะแนน</div>`);
+  add(`<p class="bandnote">ทดในกระดาษให้เรียบร้อยก่อน แล้วพิมพ์คำตอบสุดท้ายเป็นตัวเลข</p>`);
+
+  exam.typed.forEach((q, i) => {
+    const card = add(`<div class="q" id="ty${i}">
+      <div class="qhead"><span class="qnum">${i + 1}</span><div class="qtext">${q.html}</div></div>
+      <div class="tin"><label>คำตอบ</label>
+        <input inputmode="numeric" autocomplete="off" placeholder="พิมพ์ตัวเลข">
+        <span class="hint">พิมพ์เฉพาะตัวเลข จะใส่เครื่องหมาย , หรือไม่ใส่ก็ได้ เช่น 350000 หรือ 350,000</span>
+      </div></div>`);
+    const inp = card.querySelector('input');
+    inp.addEventListener('input', () => {
+      inp.value = inp.value.replace(/[^0-9,]/g, '');
+      typedVal[i] = inp.value;
+      card.classList.toggle('done', cleanNum(inp.value) !== null);
+      updateProg();
+    });
+  });
+
+  add(`<p class="endline">***** จบชุดโจทย์ — ตรวจทานให้ครบทุกข้อก่อนกดส่งคำตอบ *****</p>`);
+  add(`<p class="meta">สนามซ้อมสอบบทที่ 2 | ค14101 คณิตศาสตร์ ป.4 (SMART) | โรงเรียนวาณิชย์นุกูล</p>`);
+}
+
+function cleanNum(s){
+  const t = String(s).replace(/[,\s]/g, '');
+  return /^\d+$/.test(t) ? parseInt(t, 10) : null;
+}
+
+function answeredCount(){
+  let n = 0;
+  mcSel.forEach(v => { if(v !== null) n++; });
+  typedVal.forEach(v => { if(cleanNum(v) !== null) n++; });
+  return n;
+}
+
+function updateProg(){
+  $('prog').textContent = `ตอบแล้ว ${answeredCount()}/15 ข้อ`;
+}
+
+/* ---------------- timer ---------------- */
+function fmtTime(s){
+  const m = Math.floor(s / 60), ss = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+}
+function startTimer(){
+  clearInterval(tick);
+  remain = EXAM_SECONDS;
+  const el = $('timer');
+  el.classList.remove('warn');
+  el.textContent = fmtTime(remain);
+  tick = setInterval(() => {
+    remain--;
+    el.textContent = fmtTime(Math.max(remain, 0));
+    if(remain <= 300) el.classList.add('warn');
+    if(remain <= 0){ clearInterval(tick); finish(); }
+  }, 1000);
+}
+
+/* ---------------- flow ---------------- */
+function startExam(){
+  exam = buildExam();
+  mcSel = Array(10).fill(null);
+  typedVal = Array(5).fill('');
+  renderExam();
+  updateProg();
+  show('scr-exam');
+  startTimer();
+}
+
+function finish(){
+  clearInterval(tick);
+  let score = 0;
+  exam.mc.forEach((q, i) => { if(mcSel[i] === q.ci) score += 1; });
+  exam.typed.forEach((q, i) => { if(cleanNum(typedVal[i]) === q.ans) score += 4; });
+
+  const used = EXAM_SECONDS - Math.max(remain, 0);
+  const s = store.get();
+  const isRecord = s.best !== null && score > s.best;
+  const newStats = {
+    n: s.n + 1,
+    best: s.best === null ? score : Math.max(s.best, score),
+    last: score,
+  };
+  store.set(newStats);
+
+  $('rScore').textContent = score;
+  let msg;
+  if(score >= 27) msg = 'ยอดเยี่ยมมาก! พร้อมลงสนามสอบจริงแล้ว';
+  else if(score >= 21) msg = 'ดีมาก ใกล้เต็มที่แล้ว ทบทวนอีกเล็กน้อยแล้วลองชุดใหม่';
+  else if(score >= 15) msg = 'พอใช้ กลับไปทบทวนเทคนิคแต่ละหัวข้อ แล้วมาท้าทายอีกครั้ง';
+  else msg = 'ยังไม่พร้อม ทบทวนเอกสารประกอบการสอนให้แม่นก่อน แล้วลองใหม่';
+  $('rMsg').textContent = msg + (isRecord ? ' — สถิติใหม่!' : '');
+  $('rSub').textContent = `ใช้เวลา ${fmtTime(used)} นาที | ทำมาแล้วทั้งหมด ${newStats.n} รอบ | คะแนนดีที่สุด ${newStats.best} / 30`;
+  show('scr-result');
+}
+
+/* ---------------- submit modal ---------------- */
+function openModal(){
+  const n = answeredCount(), left = 15 - n;
+  $('mText').textContent = left > 0
+    ? `ยังไม่ได้ตอบอีก ${left} ข้อ (ตอบแล้ว ${n}/15) ข้อที่ไม่ได้ตอบจะไม่ได้คะแนน ต้องการส่งเลยหรือไม่`
+    : 'ตอบครบทั้ง 15 ข้อแล้ว ยืนยันส่งคำตอบหรือไม่ (ส่งแล้วแก้ไขไม่ได้)';
+  $('modal').classList.remove('hidden');
+}
+$('btnSubmit').addEventListener('click', openModal);
+$('mBack').addEventListener('click', () => $('modal').classList.add('hidden'));
+$('mOk').addEventListener('click', () => { $('modal').classList.add('hidden'); finish(); });
+
+$('btnStart').addEventListener('click', startExam);
+$('btnAgain').addEventListener('click', startExam);
+$('btnHome').addEventListener('click', () => { refreshStats(); show('scr-start'); });
+
+refreshStats();
+</script>
+</body>
+</html>
